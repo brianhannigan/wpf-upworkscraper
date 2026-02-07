@@ -1,6 +1,14 @@
 using System.Diagnostics;
 using System.Text.Json;
 using UpworkScraper.App.Models;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Text.Json;
+using System.Threading;
+using System.Threading.Tasks;
+
 
 namespace UpworkScraper.App.Services;
 
