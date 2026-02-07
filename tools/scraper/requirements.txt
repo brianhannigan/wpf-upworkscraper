@@ -1,0 +1,2 @@
+# Starter tool has no deps.
+# If you replace this with the real scraper, list deps here.

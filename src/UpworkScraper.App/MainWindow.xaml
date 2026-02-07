@@ -1,0 +1,114 @@
+<Window x:Class="UpworkScraper.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Upwork Scraper Orchestrator" Height="760" Width="1150"
+        WindowStartupLocation="CenterScreen">
+
+    <DockPanel LastChildFill="True" Margin="12">
+        <!-- Header -->
+        <Border DockPanel.Dock="Top" Padding="12" Margin="0,0,0,12" CornerRadius="10" Background="#1F1F1F">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="Upwork Scraper Orchestrator" FontSize="22" FontWeight="SemiBold" Foreground="White"/>
+                    <TextBlock Text="WPF + MVVM + Tool Runner" Opacity="0.75" Foreground="White"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Status:" Foreground="White" Margin="0,0,6,0"/>
+                    <TextBlock Text="{Binding Status}" Foreground="White" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main -->
+        <TabControl>
+            <TabItem Header="Settings">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="220"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="Local settings are stored in AppData and never committed." Opacity="0.8" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Python executable" Margin="0,12,12,0"/>
+                        <TextBox   Grid.Row="1" Grid.Column="1" Margin="0,12,0,0" Text="{Binding Settings.PythonExePath, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Tool working folder" Margin="0,12,12,0"/>
+                        <TextBox   Grid.Row="2" Grid.Column="1" Margin="0,12,0,0" Text="{Binding Settings.ToolWorkingDirectory, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Search query" Margin="0,12,12,0"/>
+                        <TextBox   Grid.Row="3" Grid.Column="1" Margin="0,12,0,0" Text="{Binding Settings.SearchQuery, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Max results" Margin="0,12,12,0"/>
+                        <TextBox   Grid.Row="4" Grid.Column="1" Margin="0,12,0,0" Text="{Binding Settings.MaxResults, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="(Optional) Apify token" Margin="0,12,12,0"/>
+                        <PasswordBox Grid.Row="5" Grid.Column="1" Margin="0,12,0,0" PasswordChanged="ApifyToken_PasswordChanged"/>
+
+                        <StackPanel Grid.Row="6" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,18,0,0">
+                            <Button Content="Save" Width="120" Command="{Binding SaveSettingsCommand}" />
+                            <Button Content="Load" Width="120" Margin="10,0,0,0" Command="{Binding ReloadSettingsCommand}" />
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Run">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Run" Width="120" Command="{Binding StartCommand}" />
+                        <Button Content="Cancel" Width="120" Margin="10,0,0,0" Command="{Binding CancelCommand}" IsEnabled="{Binding IsRunning}" />
+                        <ProgressBar Height="18" Width="240" Margin="18,0,0,0" IsIndeterminate="{Binding IsRunning}" />
+                    </StackPanel>
+
+                    <Border Grid.Row="1" Margin="0,12,0,0" Padding="12" CornerRadius="10" Background="#F5F5F5">
+                        <TextBlock TextWrapping="Wrap">
+                            This starter UI runs a Python tool using a strict JSON in/out contract.
+                            Replace tools/scraper/run_scraper.py with your real scraper and keep the same interface.
+                        </TextBlock>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Results">
+                <Grid Margin="12">
+                    <DataGrid ItemsSource="{Binding Results}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="2*" />
+                            <DataGridTextColumn Header="Budget" Binding="{Binding Budget}" Width="*" />
+                            <DataGridTextColumn Header="Posted" Binding="{Binding PostedAt}" Width="*" />
+                            <DataGridTextColumn Header="Url" Binding="{Binding Url}" Width="2*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Logs">
+                <Grid Margin="12">
+                    <ListBox ItemsSource="{Binding LogLines}" FontFamily="Consolas" FontSize="12" />
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>
